@@ -270,3 +270,38 @@ img {
 body {
   overflow-x: hidden;
 }
+
+.nav-links button {
+  position: relative;
+}
+
+.nav-links button::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00d4ff, #8b5cf6);
+  transition: width 0.3s ease;
+}
+
+.nav-links button:hover::after {
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .nav-links, .nav-spacer, .nav-cta-secondary {
+    display: none !important;
+  }
+  .hamburger-btn {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-cta-primary {
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+  }
+}
