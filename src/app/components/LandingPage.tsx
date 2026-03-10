@@ -224,7 +224,7 @@ export function LandingPage() {
         <div className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: 32, flex: 1 }}>
           {[['Features', 'features'], ['How It Works', 'how'], ['Pricing', 'pricing'], ['Testimonials', 'testimonials']].map(([label, id]) => (
             <button key={id} onClick={() => scrollTo(id)}
-              style={{ background: 'none', border: 'none', color: '#9ca3af', fontSize: 14, cursor: 'pointer', padding: 0, transition: 'color 0.2s' }}
+              style={{ background: 'none', border: 'none', color: '#9ca3af', fontSize: 14, cursor: 'pointer', padding: 0, transition: 'color 0.2s', whiteSpace: 'nowrap' }}
               onMouseEnter={e => (e.currentTarget.style.color = '#e2e8f0')}
               onMouseLeave={e => (e.currentTarget.style.color = '#9ca3af')}
             >{label}</button>
@@ -234,20 +234,26 @@ export function LandingPage() {
         <div style={{ flex: 1 }} className="nav-spacer" />
 
         {/* CTA buttons */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-          <Link to="/auth" style={{ padding: '8px 16px', borderRadius: 9, border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#9ca3af', fontSize: 14, textDecoration: 'none', transition: 'all 0.2s', display: 'block' }}
-            onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#e2e8f0'; (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(255,255,255,0.18)'; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#9ca3af'; (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(255,255,255,0.1)'; }}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0, marginLeft: 'auto' }}>
+          <Link to="/auth" className="nav-cta-secondary" style={{ padding: '8px 16px', borderRadius: 9, border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)', color: '#9ca3af', fontSize: 14, textDecoration: 'none', transition: 'all 0.2s', display: 'block', whiteSpace: 'nowrap' }}
+            onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#e2e8f0'; (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(255,255,255,0.18)'; (e.currentTarget as HTMLAnchorElement).style.background = 'rgba(255,255,255,0.08)'; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#9ca3af'; (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(255,255,255,0.1)'; (e.currentTarget as HTMLAnchorElement).style.background = 'rgba(255,255,255,0.04)'; }}
           >
             Sign In
           </Link>
-          <Link to="/auth?mode=signup" style={{ padding: '8px 18px', borderRadius: 9, border: 'none', background: 'linear-gradient(135deg,#00d4ff,#8b5cf6)', color: '#fff', fontSize: 14, fontWeight: 700, textDecoration: 'none', boxShadow: '0 0 20px rgba(0,212,255,0.3)', transition: 'all 0.2s', display: 'block' }}>
+          <Link to="/auth?mode=signup" className="nav-cta-primary" style={{ padding: '10px 22px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg,#00d4ff,#8b5cf6)', color: '#fff', fontSize: 14, fontWeight: 700, textDecoration: 'none', boxShadow: '0 0 20px rgba(0,212,255,0.3)', transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)', display: 'block', whiteSpace: 'nowrap' }}
+            onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(-1px)'; (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 0 30px rgba(0,212,255,0.5)'; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(0)'; (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 0 20px rgba(0,212,255,0.3)'; }}
+          >
             Get Started
           </Link>
           {/* Mobile hamburger */}
           <button onClick={() => setMenuOpen(v => !v)} className="hamburger-btn"
-            style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: 7, cursor: 'pointer', color: '#9ca3af', display: 'none', alignItems: 'center' }}>
-            {menuOpen ? <X size={17} /> : <Menu size={17} />}
+            style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10, padding: 10, cursor: 'pointer', color: '#fff', display: 'none', alignItems: 'center', transition: 'all 0.2s' }}
+            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.1)'; (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(0,212,255,0.3)'; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.05)'; (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255,255,255,0.08)'; }}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
